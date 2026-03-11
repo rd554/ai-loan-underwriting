@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Loan Underwriting — Architecture Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ───── Header ───── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#4F6EF7"/>
+        <path d="M9 22V14l7-6 7 6v8H9z" fill="#fff"/>
+        <rect x="13" y="17" width="6" height="5" rx="1" fill="#4F6EF7"/>
+      </svg>
+      <span>LendAI <small>Underwriting Engine</small></span>
+    </div>
+    <div class="header-right">
+      <span class="header-flow">Data Sources → Embeddings → Orchestration → LLM → Decision</span>
+      <span class="badge">Interactive Demo</span>
+    </div>
+  </div>
+</header>
+
+<!-- ───── 3-Column Layout ───── -->
+<main class="app-layout">
+
+  <!-- ── Left Panel — Loan Application ── -->
+  <aside class="panel panel-left">
+    <div class="panel-head">
+      <h2>Loan Application</h2>
+      <p>Enter borrower details</p>
+    </div>
+
+    <form id="loan-form" autocomplete="off">
+      <div class="field">
+        <label for="borrowerName">Borrower Name</label>
+        <input id="borrowerName" type="text" placeholder="Rajesh Kumar" value="Rajesh Kumar" required>
+      </div>
+      <div class="field">
+        <label for="creditScore">CIBIL Score</label>
+        <input id="creditScore" type="number" min="300" max="900" placeholder="760" value="760" required>
+      </div>
+      <div class="field">
+        <label for="annualIncome">Annual Income (₹)</label>
+        <input id="annualIncome" type="number" min="0" placeholder="1200000" value="1200000" required>
+      </div>
+      <div class="field">
+        <label for="loanAmount">Loan Amount (₹)</label>
+        <input id="loanAmount" type="number" min="0" placeholder="5000000" value="5000000" required>
+      </div>
+      <div class="field">
+        <label for="employmentStatus">Employment Status</label>
+        <select id="employmentStatus" required>
+          <option value="Full-Time" selected>Full-Time Employed</option>
+          <option value="Part-Time">Part-Time Employed</option>
+          <option value="Self-Employed">Self-Employed</option>
+          <option value="Unemployed">Unemployed</option>
+          <option value="Retired">Retired</option>
+        </select>
+      </div>
+
+      <button id="run-btn" type="submit">
+        <span class="btn-text">Run AI Underwriting</span>
+        <span class="btn-loader" hidden>
+          <span class="spinner"></span> Processing…
+        </span>
+      </button>
+    </form>
+  </aside>
+
+  <!-- ── Center Panel — Architecture Diagram ── -->
+  <section class="panel panel-center">
+    <div class="panel-head">
+      <h2>System Architecture</h2>
+      <p>Watch data flow through the AI pipeline in real time</p>
+    </div>
+    <div id="arch-container">
+      <svg id="arch-svg"></svg>
+      <div id="arch-nodes"></div>
+    </div>
+  </section>
+
+  <!-- ── Right Panel — Decision Output ── -->
+  <aside class="panel panel-right">
+    <div class="panel-head">
+      <h2>Underwriting Decision</h2>
+      <p>AI-generated results</p>
+    </div>
+
+    <!-- Placeholder (idle state) -->
+    <div id="output-placeholder">
+      <div class="ph-icon">🎯</div>
+      <p>Submit a loan application and run the AI underwriting pipeline to see results here.</p>
+    </div>
+
+    <!-- Results (shown after pipeline) -->
+    <div id="output-results" class="hidden">
+      <div class="result-card gauge-card">
+        <h3>Risk Level</h3>
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 120 70">
+            <path class="gauge-bg" d="M10 65 A50 50 0 0 1 110 65" />
+            <path class="gauge-fill" id="gauge-fill" d="M10 65 A50 50 0 0 1 110 65" />
+          </svg>
+          <span class="gauge-label" id="risk-label">—</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h3>Approval Probability</h3>
+        <p class="kpi" id="kpi-approval">—</p>
+      </div>
+      <div class="result-card">
+        <h3>Suggested Interest Rate</h3>
+        <p class="kpi" id="kpi-rate">—</p>
+      </div>
+      <div class="result-card">
+        <h3>Monthly EMI (est.)</h3>
+        <p class="kpi" id="kpi-monthly">—</p>
+      </div>
+
+      <div class="reasoning-box">
+        <h3>AI Reasoning</h3>
+        <ul id="reasoning-list"></ul>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
